@@ -1,0 +1,36 @@
+<!--
+Archivo base del proyecto.
+Aquí dejo la estructura principal que utilizarán
+todas las páginas del sistema.
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Título de la página -->
+    <title>Encargo 3 Flask</title>
+
+    <!-- Conexión del archivo CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Contenedor principal -->
+    <main class="contenedor">
+
+        <!--
+        Este bloque permite que cada página
+        agregue su propio contenido
+        -->
+        {% block contenido %}
+        {% endblock %}
+
+    </main>
+
+</body>
+
+</html>

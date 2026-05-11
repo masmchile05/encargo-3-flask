@@ -1,0 +1,72 @@
+<!--
+Formulario del ejercicio 2.
+
+Aquí el usuario debe ingresar 3 nombres.
+Después Flask compara los nombres y
+muestra cuál tiene más caracteres.
+-->
+
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<div class="tarjeta">
+
+    <h1>Formulario de Nombres</h1>
+
+    <!-- Formulario -->
+    <form method="POST">
+
+        <label>Nombre 1:</label>
+        <input type="text"
+               name="nombre1"
+               required>
+
+        <label>Nombre 2:</label>
+        <input type="text"
+               name="nombre2"
+               required>
+
+        <label>Nombre 3:</label>
+        <input type="text"
+               name="nombre3"
+               required>
+
+        <!-- Botón -->
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    <!-- Mensaje de error -->
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <!-- Resultado -->
+    {% if nombre_mayor %}
+
+    <div class="resultado">
+
+        <p>
+            El nombre con mayor cantidad de caracteres es:
+            <strong>{{ nombre_mayor }}</strong>
+        </p>
+
+        <p>
+            El nombre tiene:
+            <strong>{{ cantidad }}</strong>
+            caracteres
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <!-- Volver -->
+    <a href="{{ url_for('index') }}" class="volver">
+        Volver al menú
+    </a>
+
+</div>
+
+{% endblock %}
